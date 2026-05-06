@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>MetaFlex Pro | Metas Flexíveis com Dias Variáveis</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 10% 20%, #0a0f1e, #030617);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .glass-card {
+            background: rgba(15, 25, 45, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 2rem;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            padding: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        /* Login */
+        #login-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .login-card {
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            background: rgba(10, 20, 35, 0.8);
+            backdrop-filter: blur(16px);
+            padding: 2rem;
+            border-radius: 2.5rem;
+        }
+
+        .logo {
+            font-size: 3.2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #22c55e, #a3e635);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .google-btn {
+            background: white;
+            color: #1f2937;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 0.8rem;
+            border-radius: 3rem;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            margin: 1rem 0;
+        }
+
+        .outline-btn {
+            background: transparent;
+            border: 1px solid #4ade80;
+            color: #4ade80;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Dashboard */
+        .header-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-badge {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255,255,255,0.1);
+            padding: 0.4rem 1rem 0.4rem 0.8rem;
+            border-radius: 3rem;
+        }
+
+        .progress-block {
+            background: rgba(0,0,0,0.4);
+            border-radius: 1rem;
+            padding: 0.8rem;
+            margin: 1rem 0;
+        }
+
+        .progress-bar-bg {
+            background: #2d3a5e;
+            height: 12px;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        #progressFill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e, #4ade80);
+            border-radius: 20px;
+            transition: width 0.4s ease;
+        }
+
+        .stats-numbers {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #cbd5e6;
+        }
+
+        .big-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #4ade80;
+        }
+
+        /* Config panel */
+        .config-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .input-field {
+            flex: 1;
+            min-width: 110px;
+        }
+
+        .input-field label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #9ca3af;
+        }
+
+        .input-field input {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid #334155;
+            padding: 0.6rem 1rem;
+            border-radius: 1.5rem;
+            color: white;
+            font-weight: 500;
+        }
+
+        .carousel-title {
+            margin: 1rem 0 0.8rem;
+            font-size: 1rem;
+        }
+
+        .carousel {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 0.5rem 0.2rem 1rem;
+            scrollbar-width: thin;
+        }
+
+        .carousel-item {
+            min-width: 110px;
+            background: linear-gradient(145deg, #1e2a44, #0f172a);
+            border-radius: 1.2rem;
+            padding: 0.8rem;
+            text-align: center;
+            border: 1px solid rgba(74,222,128,0.3);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .carousel-item:hover {
+            transform: scale(1.02);
+            background: #2d3a5e;
+        }
+
+        .carousel-value {
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: #4ade80;
+        }
+
+        .days-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(55px, 1fr));
+            gap: 8px;
+            max-height: 400px;
+            overflow-y: auto;
+            margin-top: 1rem;
+            padding: 0.2rem;
+        }
+
+        .day-cell {
+            background: rgba(255,255,255,0.05);
+            border-radius: 0.8rem;
+            padding: 8px 2px;
+            text-align: center;
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: 0.1s;
+            border: 1px solid transparent;
+        }
+
+        .day-cell.pago {
+            background: #22c55e20;
+            border-color: #22c55e;
+            color: #bbf7d0;
+        }
+
+        .day-cell.selected {
+            background: #22c55e;
+            color: #0f172a;
+            font-weight: bold;
+            transform: scale(0.98);
+        }
+
+        .edit-panel {
+            display: flex;
+            gap: 12px;
+            margin: 1rem 0;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .edit-panel input {
+            flex: 2;
+            background: #0f172a;
+            border: 1px solid #334155;
+            padding: 0.7rem;
+            border-radius: 2rem;
+            color: white;
+        }
+
+        button {
+            background: #22c55e;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            color: #0a0f1e;
+        }
+
+        button.danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        button.secondary {
+            background: #3b4252;
+            color: white;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 0.7rem;
+            color: #6b7280;
+        }
+
+        @media (max-width: 640px) {
+            .days-grid { grid-template-columns: repeat(auto-fill, minmax(45px, 1fr)); }
+        }
+    </style>
+</head>
+<body>
+
+<div id="login-screen" class="container">
+    <div class="login-card glass-card">
+        <div class="logo">⚡ MetaFlex Pro</div>
+        <p style="margin-bottom: 1.5rem; opacity: 0.7;">Controle total: meta, dias e valores inteligentes</p>
+        <button id="googleLoginBtn" class="google-btn"><i class="fab fa-google"></i> Entrar com Google (Demo)</button>
+        <button id="guestLoginBtn" class="outline-btn"><i class="fas fa-user-astronaut"></i> Modo Convidado</button>
+        <p style="font-size: 0.7rem; margin-top: 1.5rem;">🔐 Dados salvos no navegador. Altere dias, meta, min/max livremente.</p>
+    </div>
+</div>
+
+<div id="app-content" class="container hidden">
+    <div class="glass-card">
+        <div class="header-stats">
+            <h2><i class="fas fa-chart-line"></i> MetaFlex Pro</h2>
+            <div class="user-badge">
+                <i class="fas fa-user-circle"></i> <span id="userNameSpan">Usuário</span>
+                <button id="logoutBtn" class="outline-btn" style="padding: 0.2rem 1rem; font-size:0.7rem;">Sair</button>
+            </div>
+        </div>
+
+        <!-- Estatísticas -->
+        <div class="progress-block">
+            <div style="display: flex; justify-content: space-between;">
+                <span>💰 Total Acumulado</span>
+                <span id="percentText">0%</span>
+            </div>
+            <div class="big-number">R$ <span id="totalAcumulado">0,00</span></div>
+            <div class="progress-bar-bg"><div id="progressFill"></div></div>
+            <div class="stats-numbers">
+                <span>🎯 Meta: R$ <span id="metaValDisplay">20.000,00</span></span>
+                <span>📅 Dias: <span id="totalDiasDisplay">130</span></span>
+                <span>⌛ Faltam: R$ <span id="restanteVal">20.000,00</span></span>
+            </div>
+        </div>
+
+        <!-- Configurações: Meta, Min, Max e agora DIAS -->
+        <div class="config-grid">
+            <div class="input-field">
+                <label>🎯 Meta Total (R$)</label>
+                <input type="number" id="metaInput" value="20000" step="500">
+            </div>
+            <div class="input-field">
+                <label>📅 Nº de Dias</label>
+                <input type="number" id="diasInput" value="130" step="1" min="1" max="1000">
+            </div>
+            <div class="input-field">
+                <label>📉 Valor Mínimo (R$)</label>
+                <input type="number" id="minInput" value="3" step="1">
+            </div>
+            <div class="input-field">
+                <label>📈 Valor Máximo (R$)</label>
+                <input type="number" id="maxInput" value="550" step="10">
+            </div>
+            <div class="input-field">
+                <label>🧠 Recalcular</label>
+                <button id="recalcBtn" class="secondary" style="width:100%"><i class="fas fa-sync-alt"></i> Gerar PA</button>
+            </div>
+        </div>
+
+        <!-- Carrossel próximos não pagos -->
+        <div class="carousel-title"><i class="fas fa-forward-step"></i> Próximos valores sugeridos</div>
+        <div id="carouselContainer" class="carousel"></div>
+
+        <!-- Edição manual -->
+        <div class="edit-panel">
+            <input type="number" id="manualValueInput" placeholder="Valor manual (R$)" step="any">
+            <button id="applyManualBtn"><i class="fas fa-pen"></i> Aplicar ao dia selecionado</button>
+            <button id="resetAllPaymentsBtn" class="danger"><i class="fas fa-trash-alt"></i> Resetar pagamentos</button>
+        </div>
+        <p style="font-size:0.7rem; margin-top:-0.5rem;"><i class="fas fa-info-circle"></i> Clique em qualquer dia para selecionar. Valores manuais não podem repetir o vizinho.</p>
+        
+        <h3>📅 Mapa dos Dias</h3>
+        <div id="daysGrid" class="days-grid"></div>
+        <footer>✔️ Dias verdes = concluídos. Valores seguem progressão aritmética (soma = meta). Altere dias livremente!</footer>
+    </div>
+</div>
+
+<script>
+    // ---------- VARIÁVEIS GLOBAIS DINÂMICAS ----------
+    let currentUser = null;
+    let TOTAL_DAYS = 130;             // variável dinâmica
+    let baseValues = [];              // valores automáticos (PA)
+    let paidDays = [];                // boolean pagos
+    let selectedDay = 0;
+    let customValues = [];            // valores manuais sobrescritos
+    let originalBaseValues = [];      // backup da PA original
+    
+    let metaTarget = 20000;
+    let minVal = 3;
+    let maxVal = 550;
+
+    // ---------- FUNÇÕES MATEMÁTICAS: GERAR PA AJUSTADA PARA SOMA EXATA ----------
+    function gerarProgressaoAritmetica(meta, dias, min, max) {
+        if (dias === 1) return [Math.min(max, Math.max(min, meta))];
+        // Calcula progressão com base na média necessária: média = meta / dias
+        let media = meta / dias;
+        let primeiro = Math.max(min, media - (dias-1) * (max - min)/(dias+1));
+        let ultimo = 2 * media - primeiro;
+        if (ultimo > max) {
+            ultimo = max;
+            primeiro = 2 * media - ultimo;
+            if (primeiro < min) primeiro = min;
+        }
+        if (primeiro < min) {
+            primeiro = min;
+            ultimo = 2 * media - primeiro;
+            if (ultimo > max) ultimo = max;
+        }
+        // Gera valores interpolados
+        let valores = [];
+        let razao = (ultimo - primeiro) / (dias - 1);
+        let soma = 0;
+        for (let i = 0; i < dias; i++) {
+            let v = primeiro + i * razao;
+            v = Math.round(v * 100) / 100;
+            valores.push(v);
+            soma += v;
+        }
+        // Ajuste fino para bater a meta exata
+        let diff = meta - soma;
+        if (Math.abs(diff) > 0.01 && valores.length > 0) {
+            valores[valores.length-1] += diff;
+            valores[valores.length-1] = Math.round(valores[valores.length-1] * 100) / 100;
+        }
+        // Garantir limites
+        return valores.map(v => Math.min(max, Math.max(min, v)));
+    }
+
+    function recalcBaseValues() {
+        baseValues = gerarProgressaoAritmetica(metaTarget, TOTAL_DAYS, minVal, maxVal);
+        // Evitar igualdades consecutivas extremas (caso r=0)
+        for (let i = 1; i < TOTAL_DAYS; i++) {
+            if (baseValues[i] === baseValues[i-1] && baseValues[i] < maxVal) baseValues[i] += 0.01;
+            if (baseValues[i] > maxVal) baseValues[i] = maxVal;
+            if (baseValues[i] < minVal) baseValues[i] = minVal;
+        }
+        baseValues = baseValues.map(v => Math.round(v * 100) / 100);
+        // Resetar arrays dependentes do tamanho
+        paidDays = new Array(TOTAL_DAYS).fill(false);
+        customValues = new Array(TOTAL_DAYS).fill(null);
+        originalBaseValues = [...baseValues];
+        saveUserData();
+        renderAll();
+    }
+
+    // ---------- PERSISTÊNCIA LOCAL (AGORA SALVA TOTAL_DAYS) ----------
+    function getUserKey() {
+        return `metaflex_user_${currentUser.id}`;
+    }
+
+    function saveUserData() {
+        if (!currentUser) return;
+        const data = {
+            metaTarget, minVal, maxVal, TOTAL_DAYS,
+            baseValues, paidDays, customValues, originalBaseValues,
+            selectedDay
+        };
+        localStorage.setItem(getUserKey(), JSON.stringify(data));
+    }
+
+    function loadUserData() {
+        const raw = localStorage.getItem(getUserKey());
+        if (raw) {
+            try {
+                const data = JSON.parse(raw);
+                metaTarget = data.metaTarget ?? 20000;
+                minVal = data.minVal ?? 3;
+                maxVal = data.maxVal ?? 550;
+                TOTAL_DAYS = data.TOTAL_DAYS ?? 130;
+                baseValues = data.baseValues ?? [];
+                paidDays = data.paidDays ?? [];
+                customValues = data.customValues ?? [];
+                originalBaseValues = data.originalBaseValues ?? [];
+                selectedDay = data.selectedDay ?? 0;
+                // Garantir consistência de tamanhos
+                if (baseValues.length !== TOTAL_DAYS) recalcBaseValues();
+                if (paidDays.length !== TOTAL_DAYS) paidDays = new Array(TOTAL_DAYS).fill(false);
+                if (customValues.length !== TOTAL_DAYS) customValues = new Array(TOTAL_DAYS).fill(null);
+            } catch(e) { resetToDefault(); }
+        } else {
+            resetToDefault();
+        }
+        if (!baseValues.length) recalcBaseValues();
+        document.getElementById('metaInput').value = metaTarget;
+        document.getElementById('diasInput').value = TOTAL_DAYS;
+        document.getElementById('minInput').value = minVal;
+        document.getElementById('maxInput').value = maxVal;
+        document.getElementById('totalDiasDisplay').innerText = TOTAL_DAYS;
+        document.getElementById('metaValDisplay').innerText = metaTarget.toFixed(2);
+    }
+
+    function resetToDefault() {
+        metaTarget = 20000;
+        minVal = 3;
+        maxVal = 550;
+        TOTAL_DAYS = 130;
+        selectedDay = 0;
+        recalcBaseValues();
+    }
+
+    // ---------- ATUALIZAR ESTATÍSTICAS ----------
+    function getTotalPaid() {
+        let sum = 0;
+        for (let i = 0; i < TOTAL_DAYS; i++) {
+            if (paidDays[i]) {
+                let valor = customValues[i] !== null ? customValues[i] : baseValues[i];
+                sum += valor;
+            }
+        }
+        return sum;
+    }
+
+    function updateStats() {
+        const total = getTotalPaid();
+        const percent = (total / metaTarget) * 100;
+        document.getElementById('totalAcumulado').innerText = total.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+        document.getElementById('restanteVal').innerText = Math.max(0, metaTarget - total).toLocaleString('pt-BR', {minimumFractionDigits: 2});
+        document.getElementById('percentText').innerText = percent.toFixed(1) + "%";
+        document.getElementById('progressFill').style.width = Math.min(100, percent) + "%";
+        document.getElementById('metaValDisplay').innerText = metaTarget.toFixed(2);
+        document.getElementById('totalDiasDisplay').innerText = TOTAL_DAYS;
+    }
+
+    // Validação de vizinhos para valores manuais
+    function isManualValueValid(dayIndex, newValue) {
+        if (newValue < minVal || newValue > maxVal) {
+            alert(`Valor fora dos limites: R$ ${minVal.toFixed(2)} ~ R$ ${maxVal.toFixed(2)}`);
+            return false;
+        }
+        // Verificar vizinhos (usando o valor efetivo atual no dia adjacente: se pago custom, usa custom, senão base)
+        let leftValue = null, rightValue = null;
+        if (dayIndex > 0) {
+            leftValue = paidDays[dayIndex-1] ? (customValues[dayIndex-1] ?? baseValues[dayIndex-1]) : baseValues[dayIndex-1];
+        }
+        if (dayIndex < TOTAL_DAYS-1) {
+            rightValue = paidDays[dayIndex+1] ? (customValues[dayIndex+1] ?? baseValues[dayIndex+1]) : baseValues[dayIndex+1];
+        }
+        if ((leftValue !== null && Math.abs(leftValue - newValue) < 0.01) ||
+            (rightValue !== null && Math.abs(rightValue - newValue) < 0.01)) {
+            alert("❌ Valor consecutivo igual ao dia vizinho! Escolha um valor diferente.");
+            return false;
+        }
+        return true;
+    }
+
+    function setDayPayment(dayIndex, isPaid, manualVal = null) {
+        if (isPaid) {
+            let valorUsar = manualVal !== null ? manualVal : baseValues[dayIndex];
+            if (manualVal !== null && !isManualValueValid(dayIndex, valorUsar)) return false;
+            if (manualVal !== null) {
+                customValues[dayIndex] = manualVal;
+                baseValues[dayIndex] = manualVal; // atualiza exibição
+            }
+            paidDays[dayIndex] = true;
+        } else {
+            // Desmarcar pagamento e restaurar valor original se houver custom
+            paidDays[dayIndex] = false;
+            if (customValues[dayIndex] !== null) {
+                baseValues[dayIndex] = originalBaseValues[dayIndex];
+                customValues[dayIndex] = null;
+            }
+        }
+        saveUserData();
+        renderAll();
+        return true;
+    }
+
+    function toggleDayPayment(dayIndex) {
+        if (paidDays[dayIndex]) setDayPayment(dayIndex, false);
+        else setDayPayment(dayIndex, true);
+    }
+
+    function applyManualToSelected() {
+        const rawVal = parseFloat(document.getElementById('manualValueInput').value);
+        if (isNaN(rawVal)) { alert("Digite um valor numérico válido."); return; }
+        if (!isManualValueValid(selectedDay, rawVal)) return;
+        setDayPayment(selectedDay, true, rawVal);
+        document.getElementById('manualValueInput').value = rawVal.toFixed(2);
+    }
+
+    function resetAllPayments() {
+        if (confirm("⚠️ Resetar todos os pagamentos e valores manuais? Os valores originais da PA serão restaurados.")) {
+            paidDays = new Array(TOTAL_DAYS).fill(false);
+            customValues = new Array(TOTAL_DAYS).fill(null);
+            baseValues = [...originalBaseValues];
+            saveUserData();
+            renderAll();
+        }
+    }
+
+    // Quando o número de dias é alterado, reconstruir tudo
+    function changeTotalDays(newDays) {
+        newDays = Math.max(1, Math.min(1000, newDays));
+        if (newDays === TOTAL_DAYS) return;
+        TOTAL_DAYS = newDays;
+        // Regerar progressão com novo tamanho
+        recalcBaseValues();
+        selectedDay = Math.min(selectedDay, TOTAL_DAYS-1);
+        saveUserData();
+        renderAll();
+    }
+
+    function recalcFromUI() {
+        let newMeta = parseFloat(document.getElementById('metaInput').value);
+        let newDias = parseInt(document.getElementById('diasInput').value);
+        let newMin = parseFloat(document.getElementById('minInput').value);
+        let newMax = parseFloat(document.getElementById('maxInput').value);
+        if (isNaN(newMeta) || newMeta <= 0) newMeta = 20000;
+        if (isNaN(newDias) || newDias < 1) newDias = 130;
+        if (isNaN(newMin) || newMin < 0) newMin = 3;
+        if (isNaN(newMax) || newMax <= newMin) newMax = newMin + 10;
+        
+        metaTarget = newMeta;
+        TOTAL_DAYS = newDias;
+        minVal = newMin;
+        maxVal = newMax;
+        
+        recalcBaseValues();
+        saveUserData();
+        renderAll();
+    }
+
+    // ---------- RENDERIZAÇÃO GRID + CARROSSEL ----------
+    function renderAll() {
+        if (!currentUser) return;
+        updateStats();
+        const gridDiv = document.getElementById('daysGrid');
+        const carouselDiv = document.getElementById('carouselContainer');
+        gridDiv.innerHTML = '';
+        carouselDiv.innerHTML = '';
+
+        for (let i = 0; i < TOTAL_DAYS; i++) {
+            const valorExibido = customValues[i] !== null ? customValues[i] : baseValues[i];
+            const isPaid = paidDays[i];
+            const cell = document.createElement('div');
+            cell.className = `day-cell ${isPaid ? 'pago' : ''} ${selectedDay === i ? 'selected' : ''}`;
+            cell.innerHTML = `<b>${i+1}</b><br><small>R$ ${valorExibido.toFixed(2)}</small>`;
+            cell.onclick = (e) => {
+                e.stopPropagation();
+                selectedDay = i;
+                renderAll();
+                document.getElementById('manualValueInput').value = valorExibido.toFixed(2);
+            };
+            gridDiv.appendChild(cell);
+        }
+
+        // Carrossel: próximos 10 dias NÃO pagos
+        let nextUnpaid = [];
+        for (let i = 0; i < TOTAL_DAYS && nextUnpaid.length < 12; i++) {
+            if (!paidDays[i]) nextUnpaid.push(i);
+        }
+        nextUnpaid.slice(0, 10).forEach(idx => {
+            const valor = customValues[idx] !== null ? customValues[idx] : baseValues[idx];
+            const item = document.createElement('div');
+            item.className = 'carousel-item';
+            item.innerHTML = `<div><small>Dia ${idx+1}</small><br><span class="carousel-value">R$ ${valor.toFixed(2)}</span><br><i class="fas fa-hand-pointer"></i></div>`;
+            item.onclick = () => {
+                selectedDay = idx;
+                renderAll();
+                document.getElementById('manualValueInput').value = valor.toFixed(2);
+            };
+            carouselDiv.appendChild(item);
+        });
+        if (nextUnpaid.length === 0) {
+            carouselDiv.innerHTML = '<div style="padding: 1rem;">🎉 Parabéns! Todos os dias foram concluídos!</div>';
+        }
+    }
+
+    // ---------- AUTENTICAÇÃO E INICIALIZAÇÃO ----------
+    function login(userId, userName) {
+        currentUser = { id: userId, name: userName };
+        document.getElementById('userNameSpan').innerText = userName;
+        document.getElementById('login-screen').classList.add('hidden');
+        document.getElementById('app-content').classList.remove('hidden');
+        loadUserData();
+        renderAll();
+
+        // Vincular eventos
+        document.getElementById('recalcBtn').onclick = recalcFromUI;
+        document.getElementById('applyManualBtn').onclick = applyManualToSelected;
+        document.getElementById('resetAllPaymentsBtn').onclick = resetAllPayments;
+        document.getElementById('logoutBtn').onclick = logout;
+        
+        // Eventos para campos que afetam meta/dias/min/max ao perder foco
+        const metaInp = document.getElementById('metaInput');
+        const diasInp = document.getElementById('diasInput');
+        const minInp = document.getElementById('minInput');
+        const maxInp = document.getElementById('maxInput');
+        const saveOnChange = () => recalcFromUI();
+        metaInp.addEventListener('change', saveOnChange);
+        diasInp.addEventListener('change', saveOnChange);
+        minInp.addEventListener('change', saveOnChange);
+        maxInp.addEventListener('change', saveOnChange);
+    }
+
+    function logout() {
+        currentUser = null;
+        document.getElementById('login-screen').classList.remove('hidden');
+        document.getElementById('app-content').classList.add('hidden');
+    }
+
+    // Handlers de login
+    document.getElementById('googleLoginBtn').onclick = () => {
+        const mockId = `google_${Date.now()}_${Math.floor(Math.random()*10000)}`;
+        login(mockId, "Viajante Google");
+    };
+    document.getElementById('guestLoginBtn').onclick = () => {
+        const guestId = `guest_${Math.random().toString(36).substr(2, 8)}`;
+        login(guestId, "Explorador(a)");
+    };
+
+    // Callback para login real do Google (opcional)
+    window.onGoogleLogin = (response) => {
+        if (response && response.credential) {
+            try {
+                const payload = JSON.parse(atob(response.credential.split('.')[1]));
+                login(payload.email, payload.name);
+            } catch(e) { login("google_user", "Google User"); }
+        } else {
+            login("google_user", "Google User");
+        }
+    };
+</script>
+</body>
+</html>
